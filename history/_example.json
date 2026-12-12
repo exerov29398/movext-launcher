@@ -1,0 +1,48 @@
+{
+  "opened": "2026-09-01",
+  "closed": "2026-11-30",
+  "summary": "เรื่องย่อของโรลนี้ เขียนยาวได้ ขึ้นบรรทัดใหม่ได้ด้วย \n",
+  "banner": "ta-s1/banner.webp",
+  "stats": [
+    { "label": "ผู้เล่น", "value": "124" },
+    { "label": "ตัวละคร", "value": "96" },
+    { "label": "อีเวนต์", "value": "18" }
+  ],
+  "links": [
+    { "url": "https://discord.gg/xxxx", "label": "Discord" },
+    { "url": "https://www.youtube.com/@xxxx" },
+    { "url": "https://www.tiktok.com/@xxxx" }
+  ],
+  "timeline": [
+    { "date": "2026-09-01", "title": "เปิดเซิร์ฟวันแรก", "text": "รายละเอียดสั้นๆ", "image": "" },
+    { "date": "2026-11-30", "title": "ตอนจบ", "text": "", "image": "ta-s1/ending.webp" }
+  ],
+  "gallery": [
+    { "image": "ta-s1/1.webp", "caption": "คำบรรยายรูป" },
+    "https://i.imgur.com/xxxx.png"
+  ],
+  "characters": [
+    {
+      "name": "คาเอะ",
+      "player": "ชื่อในเกม Minecraft",
+      "role": "หัวหน้าหน่วย",
+      "faction": "หน่วย A",
+      "image": "",
+      "featured": true,
+      "quote": "คำพูดติดปาก",
+      "story": "เรื่องราวของตัวละคร",
+      "links": [
+        { "url": "https://www.youtube.com/@xxxx" },
+        { "url": "https://www.twitch.tv/xxxx" }
+      ]
+    },
+    {
+      "name": "ไรเดน",
+      "player": "ชื่อในเกม Minecraft",
+      "role": "นักเรียน",
+      "faction": "หน่วย B",
+      "links": [{ "url": "https://www.tiktok.com/@xxxx" }]
+    }
+  ],
+  "players": ["ชื่อในเกมของทุกคนที่เคยเล่น", "Name2", "Name3"]
+}
