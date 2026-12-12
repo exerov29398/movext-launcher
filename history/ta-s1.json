@@ -12,6 +12,27 @@
   ],
   "timeline": [],
   "gallery": [],
-  "characters": [],
-  "players": []
+"characters": [
+    {
+      "name": "อายาเมะ",
+      "player": "GoodZeed",
+      "role": "หัวหน้ารัฐบาล",
+      "faction": "หัวหน้าหน่วยโจมตี",
+      "image": "",
+      "featured": true,
+      "quote": "กฎมีเพียงข้อเดียว... ใครฝ่าฝืนคำสั่ง มันผู้นั้นคือกบฏ",
+      "story": "เรื่องราวของตัวละคร",
+      "links": [
+        { "url": "https://www.youtube.com/@exerov29398" }
+      ]
+    },
+    {
+      "name": "คานะ",
+      "player": "GoodZeed",
+      "role": "นักเรียน",
+      "faction": "ทีมโจมตี",
+      "links": [{ "url": "" }]
+    }
+  ],
+  "players": ["GoodZeed", "4wKur0i", "Ailaic"]
 }
