@@ -26,11 +26,23 @@
       "role": "หัวหน้าหน่วยโจมตีของรัฐบาล",
       "faction": "หัวหน้ารัฐบาล MOVEXT",
       "image": "ta-s1/ayame.png",
-      "featured": true,
       "quote": "กฎมีเพียงข้อเดียว... ใครฝ่าฝืนคำสั่ง มันผู้นั้นคือกบฏ",
       "story": "เรื่องราวของตัวละคร",
       "links": [
         { "url": "https://www.youtube.com/@exerov29398" }
+      ]
+    },
+      {
+      "name": "เฟลัน แองดีเซีย",
+      "group": "รัฐบาล",
+      "player": "E1ysia3010",
+      "role": "รัฐบาล",
+      "faction": "อาจารย์",
+      "image": "",
+      "quote": "",
+      "story": "",
+      "links": [
+        { "url": "https://www.youtube.com/@3lySia_Washi" }
       ]
     },
     {
