@@ -21,6 +21,7 @@
 "characters": [
     {
       "name": "อายาเมะ",
+      "state": "alive",
       "group": "รัฐบาล",
       "player": "GoodZeed",
       "role": "หัวหน้าหน่วยโจมตีของรัฐบาล",
