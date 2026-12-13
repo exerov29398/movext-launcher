@@ -12,9 +12,16 @@
   ],
   "timeline": [],
   "gallery": [],
+  "groups": [
+  { "name": "รัฐบาล", "color": "#e0b040" },
+  { "name": "ไม่ทราบฝ่าย", "color": "#9a9aa6" },
+  { "name": "นักเรียน", "color": "#3b8bff" },
+  { "name": "โจร", "color": "#ff3b3b" }
+],
 "characters": [
     {
       "name": "อายาเมะ",
+      "group": "รัฐบาล",
       "player": "GoodZeed",
       "role": "หัวหน้าหน่วยโจมตีของรัฐบาล",
       "faction": "หัวหน้ารัฐบาล MOVEXT",
