@@ -13,10 +13,10 @@
   "timeline": [],
   "gallery": [],
   "groups": [
-  { "name": "รัฐบาล", "color": "#e0b040" },
+  { "name": "รัฐบาล", "color": "#ff3b3b" },
   { "name": "ไม่ทราบฝ่าย", "color": "#9a9aa6" },
-  { "name": "นักเรียน", "color": "#3b8bff" },
-  { "name": "โจร", "color": "#ff3b3b" }
+  { "name": "นักเรียน", "color": "#e0b040" },
+  { "name": "โจร", "color": "000000" } 
 ],
 "characters": [
     {
