@@ -5,25 +5,32 @@
 //  - new channels: 2 searches every 30 minutes (96 a day). YouTube's search leaves many out, so a
 //    channel seen playing here, or listed in creators-add.json, has its own uploads checked too
 //  - channels already known: their newest uploads on every run (1 point each)
-//  - a new channel: its older uploads too, once (up to 500 videos)
+//  - each channel's older uploads too, once a day (up to 500 videos), so a tag added later is found
 //  - every kept video is looked at again every 6 hours (removed ones disappear)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const TAG = 'triggeracademyrp'
+const SHORT_TAG = 'triggeracademy' // others use it too (a shooting school, for one), so the video must also look like ours
+const OURS = /[\u0E00-\u0E7F]|minecraft|movext/i
 const SEARCH_EVERY = 29 * 60_000
 const FULL_EVERY = 6 * 3600_000
 const MAX_CHANNELS = 100
 const PER_RUN = 40 // channels whose uploads are read in one run
 const KEEP = 60 // videos kept of each kind, per channel
 const WATCH_MAX = 150 // channels without a tagged video yet that are checked anyway
-const WORDS = ['#triggeracademyrp', 'Trigger Academy RP', 'Trigger Academy']
+const WORDS = ['#triggeracademyrp', '#triggeracademy', 'Trigger Academy RP', 'Trigger Academy']
 const SHORT_MAX = 180
-const OLD_PAGES = 10 // pages of 50 older uploads read once for a new channel
+const OLD_PAGES = 10 // pages of 50 older uploads read once a day
+const OLD_EVERY = 24 * 3600_000
 
 const API = process.env.YOUTUBE_API_BASE || 'https://www.googleapis.com/youtube/v3'
 const KEY = process.env.YOUTUBE_API_KEY
 
-export const hasTag = (text) => new RegExp(`[#＃]${TAG}(?![\\p{L}\\p{M}\\p{N}_])`, 'iu').test(text ?? '')
+const tagIn = (tag, text) => new RegExp(`[#＃]${tag}(?![\\p{L}\\p{M}\\p{N}_])`, 'iu').test(text)
+export const hasTag = (s) => {
+  const text = `${s?.title ?? ''}\n${s?.description ?? ''}`
+  return tagIn(TAG, text) || (tagIn(SHORT_TAG, text) && OURS.test(text))
+}
 
 export const seconds = (iso) => {
   const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(iso ?? '')
@@ -40,9 +47,9 @@ export const channelKey = (s) => {
 /** What the launcher shows for one video, or null when it does not belong there. */
 export function toVideo(v) {
   const s = v.snippet ?? {}, live = v.liveStreamingDetails, len = seconds(v.contentDetails?.duration)
-  if (!hasTag(s.title) && !hasTag(s.description)) return null
+  if (!hasTag(s)) return null
   if (v.status?.privacyStatus !== 'public' || s.liveBroadcastContent === 'upcoming') return null
-  if (v.contentDetails?.contentRating?.ytRating === 'ytAgeRestricted') return null
+  const adult = v.contentDetails?.contentRating?.ytRating === 'ytAgeRestricted' // YouTube checks the age, so it opens there
   const tall = Number(v.player?.embedHeight) > Number(v.player?.embedWidth)
   const kind =
     s.liveBroadcastContent === 'live' ? 'live'
@@ -58,7 +65,8 @@ export function toVideo(v) {
     seconds: len,
     views: Number(v.statistics?.viewCount) || 0,
     ...(kind === 'live' && live?.concurrentViewers ? { viewers: Number(live.concurrentViewers) } : {}),
-    embed: v.status?.embeddable !== false
+    embed: !adult && v.status?.embeddable !== false,
+    ...(adult ? { adult } : {})
   }
 }
 
@@ -123,22 +131,22 @@ export async function update(old, ban, now = Date.now(), add = {}) {
 
   // the channels read longest ago go first, so every channel gets its turn
   const readAt = new Map([...watched, ...[...known.values()].map((c) => [c.id, c.readAt ?? 0])])
-  const whole = new Set([...[...known.values()].filter((c) => c.whole).map((c) => c.id), ...[...watched].filter(([, at]) => at > 0).map(([id]) => id)])
+  const wholeAt = new Map(Object.entries(old.wholeAt ?? {}))
   const turn = [...known.values(), ...[...watched.keys()].filter((id) => !known.has(id)).map((id) => ({ id }))].filter((c) => !isBanned(c)).sort((a, b) => readAt.get(a.id) - readAt.get(b.id)).slice(0, PER_RUN)
   for (const group of chunks(turn, 8))
     await Promise.all(group.map(async (c) => {
       try {
-        const first = !whole.has(c.id)
+        const first = now - (wholeAt.get(c.id) ?? 0) >= OLD_EVERY
         for (let page = '', n = 0; n < (first ? OLD_PAGES : 1); n++) {
           const r = await ask('playlistItems', { part: 'snippet', playlistId: 'UU' + c.id.slice(2), maxResults: first ? '50' : '15', ...(page ? { pageToken: page } : {}) })
           for (const x of r.items ?? []) {
             const id = x.snippet?.resourceId?.videoId
-            if (id && !kept.has(id) && (hasTag(x.snippet.title) || hasTag(x.snippet.description))) look.add(id)
+            if (id && !kept.has(id) && hasTag(x.snippet)) look.add(id)
           }
           if (!(page = r.nextPageToken)) break
         }
         readAt.set(c.id, now)
-        whole.add(c.id)
+        if (first) wholeAt.set(c.id, now)
       } catch (e) {
         console.log('channel skipped:', c.id, e.message)
       }
@@ -183,13 +191,14 @@ export async function update(old, ban, now = Date.now(), add = {}) {
       .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
       .filter((v) => (count[v.kind] = (count[v.kind] ?? 0) + 1) <= KEEP)
       .map(({ channel: _, ...v }) => v)
-    channels.push({ id, ...i, readAt: readAt.get(id) ?? 0, whole: whole.has(id), videos })
+    channels.push({ id, ...i, readAt: readAt.get(id) ?? 0, videos })
     if (channels.length >= MAX_CHANNELS) break
   }
   // a channel stays checked until it is shown; one that lost its last video is checked again later
   const shown = new Set(channels.map((c) => c.id))
   const rest = [...new Set([...watched.keys(), ...known.keys()])].filter((id) => !shown.has(id))
-  return { updatedAt: new Date(now).toISOString(), searchedAt, fullAt, step, handles, watched: Object.fromEntries(rest.map((id) => [id, readAt.get(id) ?? 0])), channels }
+  const all = new Set([...shown, ...rest])
+  return { updatedAt: new Date(now).toISOString(), searchedAt, fullAt, step, handles, wholeAt: Object.fromEntries([...wholeAt].filter(([id]) => all.has(id))), watched: Object.fromEntries(rest.map((id) => [id, readAt.get(id) ?? 0])), channels }
 }
 
 if (process.argv[2]) {
