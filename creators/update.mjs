@@ -4,6 +4,7 @@
 // YouTube's free limits: 100 searches a day, and 10,000 points a day for everything else.
 //  - new channels: 2 searches every 30 minutes (96 a day)
 //  - channels already known: their newest uploads on every run (1 point each)
+//  - a new channel: its older uploads too, once (up to 500 videos)
 //  - every kept video is looked at again every 6 hours (removed ones disappear)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -12,8 +13,9 @@ const SEARCH_EVERY = 29 * 60_000
 const FULL_EVERY = 6 * 3600_000
 const MAX_CHANNELS = 100
 const PER_RUN = 40 // channels whose uploads are read in one run
-const KEEP = 30 // videos kept of each kind, per channel
+const KEEP = 60 // videos kept of each kind, per channel
 const SHORT_MAX = 180
+const OLD_PAGES = 10 // pages of 50 older uploads read once for a new channel
 
 const API = process.env.YOUTUBE_API_BASE || 'https://www.googleapis.com/youtube/v3'
 const KEY = process.env.YOUTUBE_API_KEY
@@ -97,16 +99,22 @@ export async function update(old, ban, now = Date.now()) {
 
   // the channels read longest ago go first, so every channel gets its turn
   const readAt = new Map([...known.values()].map((c) => [c.id, c.readAt ?? 0]))
+  const whole = new Set([...known.values()].filter((c) => c.whole).map((c) => c.id))
   const turn = [...known.values()].filter((c) => !isBanned(c)).sort((a, b) => readAt.get(a.id) - readAt.get(b.id)).slice(0, PER_RUN)
   for (const group of chunks(turn, 8))
     await Promise.all(group.map(async (c) => {
       try {
-        const r = await ask('playlistItems', { part: 'snippet', playlistId: 'UU' + c.id.slice(2), maxResults: '15' })
-        readAt.set(c.id, now)
-        for (const x of r.items ?? []) {
-          const id = x.snippet?.resourceId?.videoId
-          if (id && !kept.has(id) && (hasTag(x.snippet.title) || hasTag(x.snippet.description))) look.add(id)
+        const first = !whole.has(c.id)
+        for (let page = '', n = 0; n < (first ? OLD_PAGES : 1); n++) {
+          const r = await ask('playlistItems', { part: 'snippet', playlistId: 'UU' + c.id.slice(2), maxResults: first ? '50' : '15', ...(page ? { pageToken: page } : {}) })
+          for (const x of r.items ?? []) {
+            const id = x.snippet?.resourceId?.videoId
+            if (id && !kept.has(id) && (hasTag(x.snippet.title) || hasTag(x.snippet.description))) look.add(id)
+          }
+          if (!(page = r.nextPageToken)) break
         }
+        readAt.set(c.id, now)
+        whole.add(c.id)
       } catch (e) {
         console.log('channel skipped:', c.id, e.message)
       }
@@ -151,7 +159,7 @@ export async function update(old, ban, now = Date.now()) {
       .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
       .filter((v) => (count[v.kind] = (count[v.kind] ?? 0) + 1) <= KEEP)
       .map(({ channel: _, ...v }) => v)
-    channels.push({ id, ...i, readAt: readAt.get(id) ?? 0, videos })
+    channels.push({ id, ...i, readAt: readAt.get(id) ?? 0, whole: whole.has(id), videos })
     if (channels.length >= MAX_CHANNELS) break
   }
   return { updatedAt: new Date(now).toISOString(), searchedAt, fullAt, channels }
