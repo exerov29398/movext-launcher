@@ -1,0 +1,38 @@
+# Looks for YouTube videos with the server's hashtag and publishes creators.json on the "creators" branch.
+name: creators
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: creators
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the last list
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code origin refs/heads/creators > /dev/null; then
+            git fetch --depth 1 origin creators
+            git show FETCH_HEAD:creators.json > out/creators.json
+          fi
+      - name: Ask YouTube
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node creators/update.mjs out/creators.json creators-ban.json
+      - name: Publish
+        run: |
+          cd out
+          git init -q -b creators
+          git config user.name "creators-bot"
+          git config user.email "creators-bot@users.noreply.github.com"
+          git add creators.json
+          git commit -q -m "creators"
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" creators
+        env:
+          GH_TOKEN: ${{ github.token }}
