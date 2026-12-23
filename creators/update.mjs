@@ -2,7 +2,8 @@
 // lives, clips and Shorts. Usage: node update.mjs <creators.json> <creators-ban.json>
 //
 // YouTube's free limits: 100 searches a day, and 10,000 points a day for everything else.
-//  - new channels: 2 searches every 30 minutes (96 a day)
+//  - new channels: 2 searches every 30 minutes (96 a day). YouTube's search leaves many out, so a
+//    channel seen playing here, or listed in creators-add.json, has its own uploads checked too
 //  - channels already known: their newest uploads on every run (1 point each)
 //  - a new channel: its older uploads too, once (up to 500 videos)
 //  - every kept video is looked at again every 6 hours (removed ones disappear)
@@ -14,6 +15,8 @@ const FULL_EVERY = 6 * 3600_000
 const MAX_CHANNELS = 100
 const PER_RUN = 40 // channels whose uploads are read in one run
 const KEEP = 60 // videos kept of each kind, per channel
+const WATCH_MAX = 150 // channels without a tagged video yet that are checked anyway
+const WORDS = ['#triggeracademyrp', 'Trigger Academy RP', 'Trigger Academy']
 const SHORT_MAX = 180
 const OLD_PAGES = 10 // pages of 50 older uploads read once for a new channel
 
@@ -76,31 +79,52 @@ async function ask(path, params) {
 const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n))
 const load = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) : fallback)
 
-export async function update(old, ban, now = Date.now()) {
+export async function update(old, ban, now = Date.now(), add = {}) {
   const banned = new Set((ban.channels ?? []).filter(Boolean).map(channelKey))
   const dropped = new Set((ban.videos ?? []).map(videoId).filter(Boolean))
   const isBanned = (c) => banned.has(c.id) || banned.has((c.handle ?? '').toLowerCase())
+  const watched = new Map(Object.entries(old.watched ?? {})) // channel id -> when its uploads were last read
+  const handles = { ...old.handles }
   const known = new Map((old.channels ?? []).map((c) => [c.id, c]))
   const kept = new Map()
   for (const c of known.values()) for (const v of c.videos) kept.set(v.id, { ...v, channel: c.id })
   const look = new Set() // videos to read again
-  let searchedAt = old.searchedAt ?? 0, fullAt = old.fullAt ?? 0
+  let searchedAt = old.searchedAt ?? 0, fullAt = old.fullAt ?? 0, step = old.step ?? 0
+
+  for (const key of (add.channels ?? []).filter(Boolean).map(channelKey)) {
+    if (key[0] === '@' && !handles[key])
+      try {
+        handles[key] = (await ask('channels', { part: 'id', forHandle: key })).items?.[0]?.id
+      } catch (e) {
+        console.log('handle skipped:', key, e.message)
+      }
+    const id = key[0] === '@' ? handles[key] : key
+    if (id && !known.has(id) && !watched.has(id)) watched.set(id, 0)
+  }
 
   if (now - searchedAt >= SEARCH_EVERY) {
     searchedAt = now // also after an error: a used-up day must not be asked again every run
     const common = { part: 'snippet', q: '#' + TAG, type: 'video', maxResults: '50', safeSearch: 'moderate' }
-    for (const extra of [{ order: 'date' }, { eventType: 'live' }])
+    // one search for the newest, one that takes turns: live now, then other words and older months
+    const month = (n) => new Date(now - n * 30 * 86400_000).toISOString().replace(/\.\d+/, '')
+    const i = step++ >> 1, back = Math.floor(i / WORDS.length) % 4
+    const other = step % 2 ? { eventType: 'live' } : { q: WORDS[i % WORDS.length], order: 'date', publishedAfter: month(back + 1), publishedBefore: month(back) }
+    for (const extra of [{ order: 'date' }, other])
       try {
-        for (const x of (await ask('search', { ...common, ...extra })).items ?? []) if (x.id?.videoId) look.add(x.id.videoId)
+        for (const x of (await ask('search', { ...common, ...extra })).items ?? []) {
+          if (x.id?.videoId) look.add(x.id.videoId)
+          const c = x.snippet?.channelId
+          if (c && !known.has(c) && !watched.has(c) && watched.size < WATCH_MAX && /trigger\s*academy/i.test(x.snippet.title)) watched.set(c, 0)
+        }
       } catch (e) {
         console.log('search skipped:', e.message)
       }
   }
 
   // the channels read longest ago go first, so every channel gets its turn
-  const readAt = new Map([...known.values()].map((c) => [c.id, c.readAt ?? 0]))
-  const whole = new Set([...known.values()].filter((c) => c.whole).map((c) => c.id))
-  const turn = [...known.values()].filter((c) => !isBanned(c)).sort((a, b) => readAt.get(a.id) - readAt.get(b.id)).slice(0, PER_RUN)
+  const readAt = new Map([...watched, ...[...known.values()].map((c) => [c.id, c.readAt ?? 0])])
+  const whole = new Set([...[...known.values()].filter((c) => c.whole).map((c) => c.id), ...[...watched].filter(([, at]) => at > 0).map(([id]) => id)])
+  const turn = [...known.values(), ...[...watched.keys()].filter((id) => !known.has(id)).map((id) => ({ id }))].filter((c) => !isBanned(c)).sort((a, b) => readAt.get(a.id) - readAt.get(b.id)).slice(0, PER_RUN)
   for (const group of chunks(turn, 8))
     await Promise.all(group.map(async (c) => {
       try {
@@ -162,7 +186,10 @@ export async function update(old, ban, now = Date.now()) {
     channels.push({ id, ...i, readAt: readAt.get(id) ?? 0, whole: whole.has(id), videos })
     if (channels.length >= MAX_CHANNELS) break
   }
-  return { updatedAt: new Date(now).toISOString(), searchedAt, fullAt, channels }
+  // a channel stays checked until it is shown; one that lost its last video is checked again later
+  const shown = new Set(channels.map((c) => c.id))
+  const rest = [...new Set([...watched.keys(), ...known.keys()])].filter((id) => !shown.has(id))
+  return { updatedAt: new Date(now).toISOString(), searchedAt, fullAt, step, handles, watched: Object.fromEntries(rest.map((id) => [id, readAt.get(id) ?? 0])), channels }
 }
 
 if (process.argv[2]) {
@@ -172,7 +199,7 @@ if (process.argv[2]) {
   }
   const [, , file, banFile] = process.argv
   // a mistake in the ban file stops the run (the old list stays) instead of bringing banned channels back
-  const next = await update(load(file, {}), load(banFile, {}))
+  const next = await update(load(file, {}), load(banFile, {}), Date.now(), load('creators-add.json', {}))
   writeFileSync(file, JSON.stringify(next))
   console.log(`${next.channels.length} channels, ${next.channels.reduce((n, c) => n + c.videos.length, 0)} videos`)
 }
