@@ -3,22 +3,45 @@
   "closed": "2026-12-24",
   "summary": "เดิมทีเกาะ Cromaios (โครไมออส) ปกครองโดย รัฐบาลเฉพาะกิจ (CPG) ซึ่งเป็นศูนย์กลางวิทยาการและเศรษฐกิจที่มั่งคั่ง แต่มีจุดอ่อนคือไร้กำลังทหาร เมื่อสงครามโลกครั้งที่ 2 สิ้นสุดลงในปี ค.ศ. 1945 เกาะจึงพังพินาศ เหลือรอดเพียงคลังข้อมูลความรู้หลังสงคราม CPG ใช้เวลาฟื้นฟูบ้านเมือง 30 ปี และก่อตั้ง สถานศึกษาแห่งความหวัง เพื่อบ่มเพาะเยาวชน ตลอดช่วงเวลาเกือบ 40 ปีแห่งความสงบสุข CPG ได้ทำสนธิสัญญาลับกับ Monolith Island มหาเกาะผู้ไร้พ่ายที่ปกครองโดย 4 องค์กรยุทธศาสตร์ (MOVEXT ด้านการทหาร, Midnight ด้านข่าวกรอง, AETHERIS ด้านวิจัยเทคโนโลยี และ AVALON ด้านการเงินและโลจิสติกส์) เพื่อแลกเปลี่ยนคลังความรู้และเยาวชนหัวกะทิกับการคุ้มครองทางทหารต่อมา กลุ่มติดอาวุธและผู้ก่อการร้ายที่เสียประโยชน์จากสงครามได้แทรกซึมเข้ามาและก่อสงครามกลางเมืองยืดเยื้อนาน 5 ปี โดยเปิดฉากทิ้งระเบิดทำลายสถานศึกษาแห่งความหวังจนครูและนักเรียนเสียชีวิตจำนวนมาก สภา Monolith Island จึงส่งกองกำลัง MOVEXT เข้ากวาดล้างจนสงครามยุติ แต่เนื่องจากโครงสร้างผู้นำของ CPG ล่มสลายจนต้องประกาศยุบตัวเอง MOVEXT จึงขออนุมัติเข้าบริหารเกาะแทนในนาม รัฐบาล MOVEXT โดยยังคงชื่อเกาะ Cromaios ไว้ตามเดิมจากนั้นทั้ง 4 องค์กรได้ร่วมกันฟื้นฟูระบบเศรษฐกิจและต่อยอดคลังความรู้เดิม พร้อมกับใช้เวลาออกแบบนานถึง 13 ปี เพื่อยกระดับสถานศึกษาแห่งความหวังให้กลายเป็นสถาบันฝึกบุคลากรทางการทหารและยุทธวิธียุคใหม่ชื่อ Trigger Academy (TA) เพื่อรับมือกับภัยคุกคามในอนาคต",
   "stats": [
-    { "label": "ผู้เล่น", "value": "64" },
-    { "label": "EP ทั้งหมด", "value": "36" }
+    {
+      "label": "ผู้เล่น",
+      "value": "64"
+    },
+    {
+      "label": "EP ทั้งหมด",
+      "value": "36"
+    }
   ],
   "links": [
-    { "url": "https://discord.gg/9P3gTYTSt5", "label": "Discord" },
-    { "url": "https://www.youtube.com/@exerov29398" }
+    {
+      "url": "https://discord.gg/9P3gTYTSt5",
+      "label": "Discord"
+    },
+    {
+      "url": "https://www.youtube.com/@exerov29398"
+    }
   ],
   "timeline": [],
   "gallery": [],
   "groups": [
-  { "name": "รัฐบาล", "color": "#ff3b3b" },
-  { "name": "ไม่ทราบฝ่าย", "color": "#9a9aa6" },
-  { "name": "นักเรียน", "color": "#e0b040" },
-  { "name": "โจร", "color": "000000" } 
-],
-"characters": [
+    {
+      "name": "รัฐบาล",
+      "color": "#ff3b3b"
+    },
+    {
+      "name": "ไม่ทราบฝ่าย",
+      "color": "#9a9aa6"
+    },
+    {
+      "name": "นักเรียน",
+      "color": "#e0b040"
+    },
+    {
+      "name": "โจร",
+      "color": "000000"
+    }
+  ],
+  "characters": [
     {
       "name": "อายาเมะ",
       "state": "alive",
@@ -30,10 +53,17 @@
       "quote": "กฎมีเพียงข้อเดียว... ใครฝ่าฝืนคำสั่ง มันผู้นั้นคือกบฏ",
       "story": "เรื่องราวของตัวละคร",
       "links": [
-        { "url": "https://www.youtube.com/@exerov29398" }
-      ]
+        {
+          "url": "https://www.youtube.com/@exerov29398"
+        }
+      ],
+      "en": {
+        "name": "Ayame",
+        "quote": "There is only one rule... Whoever disobeys an order is a traitor.",
+        "story": "The character's story"
+      }
     },
-      {
+    {
       "name": "เฟลัน แองดีเซีย",
       "group": "รัฐบาล",
       "player": "E1ysia3010",
@@ -43,15 +73,27 @@
       "quote": "",
       "story": "",
       "links": [
-        { "url": "https://www.youtube.com/@3lySia_Washi" }
-      ]
+        {
+          "url": "https://www.youtube.com/@3lySia_Washi"
+        }
+      ],
+      "en": {
+        "name": "Fealan Angdesia"
+      }
     },
     {
       "name": "คานะ",
       "player": "GoodZeed",
       "role": "นักเรียน",
       "faction": "ทีมโจมตี",
-      "links": [{ "url": "" }]
+      "links": [
+        {
+          "url": ""
+        }
+      ],
+      "en": {
+        "name": "Kana"
+      }
     },
     {
       "name": "ทัตสึมากิ เท็นโจ",
@@ -63,7 +105,12 @@
       "image": "",
       "quote": "เพราะในการล่าสัตว์น่ะ… ถ้าเหนี่ยวไกแล้วมันไม่ตาย… มันก็จะเป็นเราเองที่จะตายแทน…",
       "story": "‘ทัตสึมากิ เท็นโจ’ เป็นชื่อที่ชายหนุ่มถูกเรียกโดยลุงผู้ดูแลเลี้ยงเค้ามาตั้งแต่ยังเด็กโดยไร้ซึ่งวี่แววของพ่อแม่ผู้ให้กำเนิดคอยดูแลอย่างใกล้ชิด\n\nเค้าใช้ชีวิตโดยส่วนใหญ่ไปกับการล่าสัตว์และหาของป่าเพื่อเอาชีวิตไปวันๆในแถบชนบทไม่เหมือนกับคนอื่นๆ เค้าไม่เคยเข้าตัวเมืองเลยสักครั้งหรือแม้กระทั่งได้รับการศึกษาที่สูงพอนอกจากพื้นฐานคร่าวๆอย่างการใช้ภาษาหรือการบวกลบคุณหาร  สิ่งแรกที่เค้าจับนั้นไม่ใช่ของเล่น ดินสอ หรือปากกาเพื่อเล่าเรียนแต่มันกลับเป็นปืนไรเฟิลล่าสัตว์เก่าๆกระบอกนึงที่ลุงของเค้ามอบให้และนั่นเป็นสิ่งๆเดียวที่เค้าเชื่อว่ามันจะปกป้องเค้าจากอันตรายตรงหน้าได้หากเค้ากล้าพอที่จะเหนี่ยวไกปืนโดยไม่ลังเล\n\nด้านบุคลิกภาพเอง เท็นโจดูจะเป็นคนสุขุมแต่ก็ดูเย็นชาในระดับนึงแต่ไม่ถึงขั้นตายด้านจนไม่สนอะไรเลยขนาดนั้น เค้าแค่พยายามจะปลงกับชีวิตของตัวเองที่ไร้ความอบอุ่นและก้าวต่อไปด้านหน้าด้วยความเคยชินและความเด็ดขาดในการตัดสินใจ หากเค้าต้องฆ่าเค้าก็จะทำเพราะมันเป็นทางเลือกแต่ไม่กี่ทางที่เค้าจะรอดไปได้\n“เพราะในการล่าสัตว์น่ะ… ถ้าเหนี่ยวไกแล้วมันไม่ตาย… มันก็จะเป็นเราเองที่จะตายแทน…”\n\nและเมื่อได้รับโอกาสสำหรับการศึกษา\nเท็นโจเองก็ไม่รีรอและตอบรับโดยทันที\n\n.\n.\n.\n\nที่ Trigger Academy ซึ่งเป็นสถานศึกษาบ่มเพาะทหาร\nและนั่นก็เป็นที่ที่เค้าอาจจะได้เรียนรู้อะไรใหม่ๆ\nได้เจอ… เพื่อน…\nได้เจอ… โลกกว้าง…",
-      "links": []
+      "links": [],
+      "en": {
+        "name": "Tatsumaki Tenjo",
+        "quote": "Because when you hunt an animal… if you pull the trigger and it doesn't die… you're the one who dies instead…",
+        "story": "‘Tatsumaki Tenjo’ is the name given to the young man by the uncle who has looked after him since he was a child, with no trace of the parents who should have been there to care for him.\n\nHe has spent most of his life hunting and foraging in the countryside, getting by one day at a time, unlike everyone else. He has never once set foot in a city, nor had much of an education beyond the rough basics: language and simple arithmetic. The first thing he ever held wasn't a toy, a pencil or a pen for lessons, but an old hunting rifle his uncle gave him. It was the one thing he believed could protect him from whatever danger stood before him, as long as he was brave enough to pull the trigger without hesitating.\n\nAs for his personality, Tenjo comes across as calm and somewhat cold, though not so numb that he cares about nothing at all. He is simply trying to make peace with a life that has had no warmth in it, and to keep moving forward out of habit and with firm decisions. If he has to kill, he will, because it is one of the few ways he can survive.\n“Because when you hunt an animal… if you pull the trigger and it doesn't die… you're the one who dies instead…”\n\nAnd when he was given the chance at an education,\nTenjo didn't hesitate. He accepted at once.\n\n.\n.\n.\n\nAt Trigger Academy, a school that trains soldiers,\nthe place where he might get to learn something new,\nto find… friends…\nto find… the wider world…"
+      }
     },
     {
       "name": "ฌอน เกรย์",
@@ -76,8 +123,15 @@
       "quote": "ฉันไม่ตายง่ายง่ายหรอกนะ",
       "story": "เกิดในประเทศโลกที่3ท่ามกลางสงคราม โตมากับความรุนแรง เสียงปืน เสียงระเบิด แต่เขาเลือกที่จะช่วยชีวิต จนเขาโดนระเบิด ถูกรักษาและส่งมาที่ประเทศ movext และได้เข้าเรียนที่ TA",
       "links": [
-        { "url": "https://www.youtube.com/@KiddArai" }
-      ]
+        {
+          "url": "https://www.youtube.com/@KiddArai"
+        }
+      ],
+      "en": {
+        "name": "Sean Gray",
+        "quote": "I don't die that easily, you know.",
+        "story": "Born in a third-world country in the middle of a war, he grew up with violence, gunfire and explosions, yet he chose to save lives. Then he was caught in an explosion himself. He was treated, sent to the country of MOVEXT, and enrolled at TA."
+      }
     },
     {
       "name": "ยูเดล (เอสเซอร์)",
@@ -93,7 +147,12 @@
         {
           "url": "https://www.youtube.com/channel/UCjuAxxsHc7ecguHRjQL3mSw"
         }
-      ]
+      ],
+      "en": {
+        "name": "Yudel (EsSor)",
+        "quote": "Could you stop playing the hero? Save yourself first.",
+        "story": "Yudel survived being burned in a fire, but lost loved ones and every memory. The only thing left as a reminder of that time is the burn scar that will stay for a lifetime. Still, life has to go on, without even a surname. Yudel knows that the man who took them in is their grandfather, but can never truly call him that, and can never be part of the family. Just someone who was taken in, someone nobody knows."
+      }
     },
     {
       "name": "โซโนนิ เมย์",
@@ -165,8 +224,31 @@
         {
           "url": "https://www.youtube.com/@Themamaped"
         }
-      ]
+      ],
+      "en": {
+        "name": "Sononi May",
+        "story": "Mew was born into a family of business people. His father and mother owned a huge company with a network across the whole country. To them, everything was a matter of profit. All they cared about was how much money a thing could bring in, and anything could be turned into money and wealth, their own son included. From birth, Mew was like a stock that would have to pay off one day. They had become parents, but never once did the job of parents. They only gave Mew orders to do what they wanted, with no love and no attention, just orders, orders, orders: study this, do that, this is the right way. Mew didn't like it, but he did as he was told. Then one day things changed, when the family hired a new maid. She was the most smiling, cheerful woman he had ever seen. Mew didn't pay her much attention at first, until she spoke to him. She was always inviting him out to play, and even when he was supposed to be studying she dragged him along anyway. Even so, Mew was happy when he was with her. It was as if something had filled a part of him inside that had never been given anything. She taught Mew to smile a lot and to be as happy as he could, so that he could keep on smiling when she was no longer there. But in the end, one day, she disappeared, and Mew's life went back to how it had been. Then he overheard his father telling his mother that when Mew turned 18, he would be sent off to marry a politician's daughter, so that their business could hold a monopoly in this country. Hearing that, all Mew could think was: why did his parents see him as a thing to be used and thrown away? Why had they never given him any love or warmth, and only been cold to him, as if he didn't want it? “I may not have asked for it, but that doesn't mean I didn't want it.” What he had heard, and what his parents had done to him, was more than Mew could take. But then he remembered some words.\n“Smile a lot, okay?”\n“Smile? If you were here, maybe I could.”\n“But I'll try to smile as much as I can.”\nAfter that, Mew ran away from the mansion, to live his own life and hide from his family.\n\nAfter a long journey\n\n31/11/XXXX\nSix months of a long journey. It was hard, but what I got was my own freedom, with no one to control me or tell me what to do anymore. But it's over now. I stayed here too long, and they finally found me.\nWhy did I choose this place? Probably because it's an area simmering with conflict. At first I only meant to stay a few weeks, learn a thing or two, and then disappear. I did think I might make some friends, but I never thought we'd grow this close so quickly. So my plan to leave the island dragged on for this long. I'm sorry I didn't say goodbye, everyone. Don't worry about me, I'm fine. Just let me deal with this problem first, and then I'll come back to you all.\n\n7/12/XXXX\nDamn it, damn it, damn it. Who the hell does that old bastard think he is, messing with my friends? And what the hell did he mean, saying those kids are interesting? Keep your filthy hands off my friends!\n\n10/12/XXXX\nI don't think I'll be coming back to you all. I killed him. He can't mess with any of you anymore. But I guess I'm the one who takes over the whole company group from him now. And I guess that wedding still has to go ahead no matter what. I got my freedom back, but what did it cost me?"
+      }
     }
   ],
-  "players": ["GoodZeed", "4wKur0i", "Ailaic"]
+  "players": [
+    "GoodZeed",
+    "4wKur0i",
+    "Ailaic"
+  ],
+  "en": {
+    "summary": "The island of Cromaios was once governed by the Provisional Government (CPG), a wealthy centre of science and trade with one weakness: it had no military. When World War II ended in 1945, the island lay in ruins, and only its archive of knowledge survived. After the war, the CPG spent 30 years rebuilding and founded the School of Hope to raise a new generation. During almost 40 years of peace, the CPG signed a secret treaty with Monolith Island, the undefeated great island ruled by 4 strategic organisations (MOVEXT for the military, Midnight for intelligence, AETHERIS for technology research, and AVALON for finance and logistics), trading its archive of knowledge and its brightest young people for military protection.\n\nLater, armed groups and terrorists who had lost out because of the war slipped onto the island and started a civil war that dragged on for 5 years. It opened with the bombing of the School of Hope, which killed many teachers and students. The Monolith Island council sent MOVEXT forces to clear them out, and the war came to an end. But the CPG's leadership had collapsed and it had to dissolve itself, so MOVEXT asked for approval to run the island in its place as the MOVEXT Government, keeping the name Cromaios.\n\nThe 4 organisations then worked together to rebuild the economy and build on the old archive of knowledge. They also spent 13 years planning how to turn the School of Hope into a modern academy for military and tactical training, named Trigger Academy (TA), to face the threats of the future.",
+    "words": {
+      "ผู้เล่น": "Players",
+      "EP ทั้งหมด": "Episodes",
+      "รัฐบาล": "Government",
+      "ไม่ทราบฝ่าย": "Unknown side",
+      "นักเรียน": "Student",
+      "โจร": "Bandits",
+      "หัวหน้าหน่วยโจมตีของรัฐบาล": "Head of the government assault unit",
+      "หัวหน้ารัฐบาล MOVEXT": "Head of the MOVEXT Government",
+      "อาจารย์": "Teacher",
+      "ทีมโจมตี": "Assault team"
+    }
+  }
 }
